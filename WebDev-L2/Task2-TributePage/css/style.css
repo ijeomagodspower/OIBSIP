@@ -636,6 +636,7 @@ h2 {
   .gallery-card-small img {
     height: auto;
     max-height: 380px;
+    min-width: 100%;
     aspect-ratio: 1.35;
   }
   .gallery-card-small {
