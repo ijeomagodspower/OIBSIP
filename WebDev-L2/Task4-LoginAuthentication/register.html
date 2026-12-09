@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5f8">
+  <meta name="description" content="A simple client-side login and registration demo.">
+  <title>Create account — Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/auth.js" defer></script>
+</head>
+<body data-page="register">
+  <main class="auth-layout">
+    <section class="visual-panel">
+      <a class="brand brand-light" href="register.html"><span class="brand-mark">A</span> access<span class="brand-dot">.</span></a>
+      <div class="visual-copy">
+        <span class="eyebrow">A BETTER WAY TO BEGIN</span>
+        <h1>Your space.<br><span>Your next step.</span></h1>
+        <p>Create an account to keep your personal workspace a little more organised.</p>
+      </div>
+      <span class="visual-foot">SIMPLE. CLEAR. YOURS.</span>
+      <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+    </section>
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="mobile-brand"><span class="brand-mark">A</span> access<span class="brand-dot">.</span></div>
+        <span class="eyebrow">GET STARTED</span>
+        <h2>Create your account</h2>
+        <p class="form-subtitle">A few details and you're ready to go.</p>
+        <form id="register-form" novalidate>
+          <label for="register-username">Username or email</label>
+          <input id="register-username" name="username" type="text" placeholder="Enter username or email" autocomplete="username" required maxlength="80">
+          <label for="register-password">Password</label>
+          <div class="password-wrap">
+            <input id="register-password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" data-toggle="register-password" aria-label="Show password">Show</button>
+          </div>
+          <div class="requirements"><span id="length-rule">○ At least 8 characters</span><span id="number-rule">○ At least 1 number</span></div>
+          <button class="submit-button" type="submit">Register <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+        </form>
+        <p class="switch-link">Already have an account? <a href="login.html">Log in</a></p>
+        <p class="security-note">DEMO AUTHENTICATION · LOCAL DEVICE STORAGE</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
