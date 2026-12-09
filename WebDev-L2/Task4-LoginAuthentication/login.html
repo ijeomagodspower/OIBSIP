@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5f8">
+  <meta name="description" content="Log in to your Access demo account.">
+  <title>Log in — Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/auth.js" defer></script>
+</head>
+<body data-page="login">
+  <main class="auth-layout">
+    <section class="visual-panel">
+      <a class="brand brand-light" href="register.html"><span class="brand-mark">A</span> access<span class="brand-dot">.</span></a>
+      <div class="visual-copy">
+        <span class="eyebrow">GOOD TO SEE YOU AGAIN</span>
+        <h1>Pick up<br><span>where you left off.</span></h1>
+        <p>Sign in to continue to your personal demo workspace.</p>
+      </div>
+      <span class="visual-foot">SIMPLE. CLEAR. YOURS.</span>
+      <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+    </section>
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="mobile-brand"><span class="brand-mark">A</span> access<span class="brand-dot">.</span></div>
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Log in to Access</h2>
+        <p class="form-subtitle">Enter your details to continue.</p>
+        <form id="login-form" novalidate>
+          <label for="login-username">Username or email</label>
+          <input id="login-username" name="username" type="text" placeholder="Enter username or email" autocomplete="username" required maxlength="80">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-toggle="login-password" aria-label="Show password">Show</button>
+          </div>
+          <button class="submit-button" type="submit">Login <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+        </form>
+        <p class="switch-link">New here? <a href="register.html">Create an account</a></p>
+        <p class="security-note">DEMO AUTHENTICATION · LOCAL DEVICE STORAGE</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
