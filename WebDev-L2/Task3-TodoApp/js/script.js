@@ -25,10 +25,13 @@
   }
 
   function isValidTask(task) {
-    return task && typeof task.id === "string" &&
+    return (
+      task &&
+      typeof task.id === "string" &&
       typeof task.text === "string" &&
       typeof task.createdAt === "string" &&
-      typeof task.completed === "boolean";
+      typeof task.completed === "boolean"
+    );
   }
 
   function saveTasks() {
@@ -40,15 +43,20 @@
   }
 
   function createId() {
-    return globalThis.crypto?.randomUUID?.() ||
-      `task-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    return (
+      globalThis.crypto?.randomUUID?.() ||
+      `task-${Date.now()}-${Math.random().toString(16).slice(2)}`
+    );
   }
 
   function formatDate(value) {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "";
     return new Intl.DateTimeFormat(undefined, {
-      month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
     }).format(date);
   }
 
@@ -79,7 +87,9 @@
     const toggle = makeButton(
       task.completed ? "Move to pending" : "Mark complete",
       task.completed ? "✓" : "",
-      "complete-toggle", "toggle", task.id
+      "complete-toggle",
+      "toggle",
+      task.id,
     );
 
     const content = document.createElement("div");
@@ -99,7 +109,7 @@
     actions.className = "task-actions";
     actions.append(
       makeButton("Edit task", "✎", "icon-button", "edit", task.id),
-      makeButton("Delete task", "×", "icon-button delete", "delete", task.id)
+      makeButton("Delete task", "×", "icon-button delete", "delete", task.id),
     );
 
     item.append(toggle, content, actions);
@@ -107,8 +117,8 @@
   }
 
   function render() {
-    const pending = tasks.filter(task => !task.completed);
-    const completed = tasks.filter(task => task.completed);
+    const pending = tasks.filter((task) => !task.completed);
+    const completed = tasks.filter((task) => task.completed);
 
     pendingList.replaceChildren(...pending.map(renderTask));
     completedList.replaceChildren(...completed.map(renderTask));
@@ -127,7 +137,7 @@
       text: cleanText,
       createdAt: new Date().toISOString(),
       completed: false,
-      completedAt: null
+      completedAt: null,
     });
     saveTasks();
     render();
@@ -135,19 +145,23 @@
   }
 
   function toggleTask(id) {
-    const task = tasks.find(item => item.id === id);
+    const task = tasks.find((item) => item.id === id);
     if (!task) return;
     task.completed = !task.completed;
     task.completedAt = task.completed ? new Date().toISOString() : null;
     saveTasks();
     render();
-    showToast(task.completed ? "Nicely done. Task completed!" : "Task moved back to pending.");
+    showToast(
+      task.completed
+        ? "Nicely done. Task completed!"
+        : "Task moved back to pending.",
+    );
   }
 
   function deleteTask(id) {
-    const task = tasks.find(item => item.id === id);
+    const task = tasks.find((item) => item.id === id);
     if (!task) return;
-    tasks = tasks.filter(item => item.id !== id);
+    tasks = tasks.filter((item) => item.id !== id);
     saveTasks();
     render();
     showToast("Task deleted.");
@@ -192,41 +206,54 @@
       render();
     };
 
-    form.addEventListener("submit", event => {
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
       finish(true);
     });
     cancel.addEventListener("click", () => finish(false));
-    field.addEventListener("keydown", event => {
+    field.addEventListener("keydown", (event) => {
       if (event.key === "Escape") finish(false);
     });
   }
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     addTask(input.value);
     input.value = "";
     input.focus();
   });
 
-  document.addEventListener("click", event => {
+  document.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
     const { action, id } = button.dataset;
     if (action === "toggle") toggleTask(id);
     if (action === "delete") deleteTask(id);
     if (action === "edit") {
-      const task = tasks.find(item => item.id === id);
+      const task = tasks.find((item) => item.id === id);
       const item = button.closest(".task-item");
       if (task && item) beginEdit(item, task);
     }
   });
 
   const now = new Date();
-  document.querySelector("#date-label").textContent =
-    new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(now).toUpperCase();
-  document.querySelector("#today-label").textContent =
-    new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(now).toUpperCase();
+  const dayOfWeek = new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+  }).format(now);
+  console.log(`Today is ${dayOfWeek}.`);
+
+  document.querySelector("#date-label").textContent = new Intl.DateTimeFormat(
+    "en-US",
+    { weekday: "long", month: "long", day: "numeric" },
+  )
+    .format(now)
+    .toUpperCase();
+  document.querySelector("#today-label").textContent = new Intl.DateTimeFormat(
+    "en-US",
+    { weekday: "long" },
+  )
+    .format(now)
+    .toUpperCase();
 
   render();
 })();

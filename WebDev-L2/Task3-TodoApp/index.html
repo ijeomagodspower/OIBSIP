@@ -1,85 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f5f8">
-  <meta name="description" content="A simple, thoughtful to-do app for keeping daily tasks in order.">
-  <title>Daylist — Make room for what matters</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
-</head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Daylist home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>daylist<span class="brand-period">.</span></span>
-      </a>
-      <span class="topbar-note"><span class="live-dot"></span> YOUR SPACE, YOUR PACE</span>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f5f8" />
+    <meta
+      name="description"
+      content="A simple, thoughtful to-do app for keeping daily tasks in order."
+    />
+    <title>Daylist — Make room for what matters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sora:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daylist home">
+          <span class="brand-mark" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span>daylist<span class="brand-period">.</span></span>
+        </a>
+      </header>
 
-    <main class="workspace">
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">A LITTLE MORE INTENTIONAL</p>
-        <h1 id="page-title">Make room for<br><span>what matters.</span></h1>
-        <p class="intro-copy">A clear mind starts with a clear list. Capture your tasks, take them one at a time, and enjoy the progress.</p>
-        <div class="date-line"><span class="date-icon" aria-hidden="true">◷</span><span id="today-label">TODAY</span><span class="date-divider"></span><span id="date-label"></span></div>
-      </section>
-
-      <section class="task-composer" aria-label="Add a task">
-        <form id="task-form" class="composer-form">
-          <label class="sr-only" for="task-input">What needs to get done?</label>
-          <span class="composer-plus" aria-hidden="true">+</span>
-          <input id="task-input" name="task" type="text" maxlength="180" placeholder="What needs to get done?" autocomplete="off" required>
-          <button class="add-button" type="submit"><span>Add task</span><span aria-hidden="true">↗</span></button>
-        </form>
-        <p class="composer-hint">PRESS ENTER TO ADD TO YOUR LIST</p>
-      </section>
-
-      <section class="lists-grid" aria-label="Your task lists">
-        <section class="list-panel pending-panel" aria-labelledby="pending-heading">
-          <div class="list-heading">
-            <div>
-              <p class="section-kicker">UP NEXT</p>
-              <h2 id="pending-heading">Pending <span class="count-badge" id="pending-count">0</span></h2>
-            </div>
-            <span class="heading-symbol pending-symbol" aria-hidden="true">◌</span>
-          </div>
-          <ul class="task-list" id="pending-list" aria-live="polite"></ul>
-          <div class="empty-state" id="pending-empty">
-            <span class="empty-icon" aria-hidden="true">✳</span>
-            <p>Nothing on the list yet.</p>
-            <span>Add a task above and start small.</span>
+      <main class="workspace">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">BECOME A LITTLE MORE INTENTIONAL</p>
+          <h1 id="page-title">Make room for<br /><span>what matters.</span></h1>
+          <p class="intro-copy">
+            A clear mind starts with a clear list. Capture your tasks, take them
+            one at a time, and enjoy the progress.
+          </p>
+          <div class="date-line">
+            <span class="date-icon" aria-hidden="true">◷</span
+            ><span id="today-label">TODAY</span
+            ><span class="date-divider"></span><span id="date-label"></span>
           </div>
         </section>
 
-        <section class="list-panel completed-panel" aria-labelledby="completed-heading">
-          <div class="list-heading">
-            <div>
-              <p class="section-kicker">LOOK AT YOU GO</p>
-              <h2 id="completed-heading">Completed <span class="count-badge" id="completed-count">0</span></h2>
-            </div>
-            <span class="heading-symbol completed-symbol" aria-hidden="true">✓</span>
-          </div>
-          <ul class="task-list" id="completed-list" aria-live="polite"></ul>
-          <div class="empty-state" id="completed-empty">
-            <span class="empty-icon" aria-hidden="true">☼</span>
-            <p>Your wins will show up here.</p>
-            <span>Complete a task to see it here.</span>
-          </div>
+        <section class="task-composer" aria-label="Add a task">
+          <form id="task-form" class="composer-form">
+            <label class="sr-only" for="task-input"
+              >What needs to get done?</label
+            >
+            <span class="composer-plus" aria-hidden="true">+</span>
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              maxlength="180"
+              placeholder="What needs to get done?"
+              autocomplete="off"
+              required
+            />
+            <button class="add-button" type="submit">
+              <span>Add task</span><span aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="composer-hint">PRESS ENTER TO ADD TO YOUR LIST</p>
         </section>
-      </section>
 
-      <footer class="app-footer">
-        <span>SMALL STEPS. REAL PROGRESS.</span>
-        <span><span class="footer-spark">✳</span> Saved automatically on this device</span>
-      </footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
+        <section class="lists-grid" aria-label="Your task lists">
+          <section
+            class="list-panel pending-panel"
+            aria-labelledby="pending-heading"
+          >
+            <div class="list-heading">
+              <div>
+                <p class="section-kicker">UP NEXT</p>
+                <h2 id="pending-heading">
+                  Pending <span class="count-badge" id="pending-count">0</span>
+                </h2>
+              </div>
+              <span class="heading-symbol pending-symbol" aria-hidden="true"
+                >◌</span
+              >
+            </div>
+            <ul class="task-list" id="pending-list" aria-live="polite"></ul>
+            <div class="empty-state" id="pending-empty">
+              <span class="empty-icon" aria-hidden="true">✳</span>
+              <p>Nothing on the list yet.</p>
+              <span>Add a task above and start small.</span>
+            </div>
+          </section>
+
+          <section
+            class="list-panel completed-panel"
+            aria-labelledby="completed-heading"
+          >
+            <div class="list-heading">
+              <div>
+                <p class="section-kicker">LOOK AT YOU GO</p>
+                <h2 id="completed-heading">
+                  Completed
+                  <span class="count-badge" id="completed-count">0</span>
+                </h2>
+              </div>
+              <span class="heading-symbol completed-symbol" aria-hidden="true"
+                >✓</span
+              >
+            </div>
+            <ul class="task-list" id="completed-list" aria-live="polite"></ul>
+            <div class="empty-state" id="completed-empty">
+              <span class="empty-icon" aria-hidden="true">☼</span>
+              <p>Your wins will show up here.</p>
+              <span>Complete a task to see it here.</span>
+            </div>
+          </section>
+        </section>
+
+        <footer class="app-footer">
+          <span>SMALL STEPS. REAL PROGRESS.</span>
+          <span
+            ><span class="footer-spark">✳</span> Saved automatically on this
+            device</span
+          >
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>
